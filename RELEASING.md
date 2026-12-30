@@ -1,5 +1,9 @@
 # Releasing NexusSyncServer
 
+## Shared tag rule
+
+Use `vMAJOR.MINOR.PATCH` for stable releases and `vMAJOR.MINOR.PATCH-rc.N` for release candidates, with `N` starting at 1 and increasing for each candidate. Keep this tag syntax consistent across NexusFFXIV. MinVer and the server's published package/image versions retain the SemVer form (for example, `v0.3.1-rc.1` publishes `0.3.1-rc.1`); the fourth `AssemblyVersion` component rule applies to Dalamud plugin builds, not NuGet or container versions.
+
 > **Never add a `<Version>` to a csproj here.** MinVer derives it from the tag, and that is what
 > makes tag and package version impossible to desynchronise. PlayerNexusTracker pinned one
 > instead and shipped a release whose assembly version did not match its tag, which made the
